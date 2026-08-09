@@ -1,0 +1,20 @@
+# Only needed for src/bert_finetune.py (Phase 2). Install separately once
+# you're ready for that step -- kept out of requirements.txt so a torch
+# install issue doesn't block Phase 1 (data prep, EDA, baseline model),
+# none of which need torch at all.
+#
+# If `pip install -r requirements-nlp.txt` fails to find a torch wheel,
+# get the exact install command for your OS/Python version from
+# https://pytorch.org/get-started/locally/ (select CPU if you don't have
+# an NVIDIA GPU), run that first, then re-run this file -- pip will see
+# torch is already satisfied and just install transformers.
+#
+# transformers is pinned below <5.0: transformers 5.x requires torch>=2.4,
+# and the 4.x line is fully compatible with older torch (e.g. 2.2.x) --
+# pinning avoids forcing a torch upgrade just to install transformers.
+# numpy<2 avoids a torch/NumPy ABI mismatch warning on torch built
+# against NumPy 1.x.
+
+transformers>=4.36,<5.0
+torch>=2.1
+numpy<2

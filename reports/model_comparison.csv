@@ -1,0 +1,3 @@
+model,macro_f1
+baseline_tfidf_logreg,0.5840486155446786
+finetuned_distilbert-base-uncased,0.6080428945745128
